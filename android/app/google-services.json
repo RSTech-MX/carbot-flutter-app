@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "25330633596",
+    "firebase_url": "https://pruebasrobot-94ff7-default-rtdb.firebaseio.com",
+    "project_id": "pruebasrobot-94ff7",
+    "storage_bucket": "pruebasrobot-94ff7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:25330633596:android:d7911e336a5d1e7aacb2f9",
+        "android_client_info": {
+          "package_name": "com.rstech.carbot"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFlJy8As2t9GaCAsZpiulN04sGXhCU5n0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
