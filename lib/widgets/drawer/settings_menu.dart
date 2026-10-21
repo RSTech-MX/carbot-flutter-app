@@ -11,14 +11,18 @@ import 'package:rs_tech_carbot/services/bluetooth_service.dart';
 import 'Setting_buttons_group.dart';
 import 'setting_front_light.dart';
 import 'setting_rear_light.dart';
+import 'setting_personalization.dart';
+import 'setting_background_design.dart';
 
 class SettingsMenu extends StatefulWidget {
   final BluetoothService service;
   final Function(double) onSpeedChanged;
+  final Function(BoxDecoration) onBackgroundChanged;
   const SettingsMenu({
     super.key,
     required this.service,
     required this.onSpeedChanged,
+    required this.onBackgroundChanged,
   });
 
   @override
@@ -29,9 +33,11 @@ class _SettingsMenuState extends State<SettingsMenu> {
   // Variable añadida para controlar la vista del panel
   bool _showSpeedPanel = false;
   bool _showGuidePanel = false;
+  bool _showPersonalizationPanel = false;
   bool _showLightsFrontPanel = false;
   bool _showLightsRearPanel = false;
   bool _seguidorDeLineasActivo = false;
+  bool _showBackgroundPanel = false;
 
   @override
   void initState() {
@@ -174,6 +180,76 @@ class _SettingsMenuState extends State<SettingsMenu> {
                               ControlGuideSection(),
                             ],
                           );
+                        } else if (_showBackgroundPanel) {
+                          // <-- 1. PRIMERO evaluamos los fondos
+                          return Column(
+                            key: const ValueKey('BackgroundPanel'),
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              TextButton.icon(
+                                onPressed: () {
+                                  setState(() {
+                                    _showBackgroundPanel =
+                                        false; // Al volver, regresa a personalización
+                                  });
+                                },
+                                icon: const Icon(
+                                  Icons.arrow_back,
+                                  color: Color(0xFF9064F7),
+                                ),
+                                label: const Text(
+                                  'Volver a Personalización',
+                                  style: TextStyle(
+                                    color: Color(0xFF9064F7),
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                              const Divider(),
+                              SettingBackgroundDesign(
+                                sendFn: (String comando) {
+                                  widget.service.send(comando);
+                                },
+                                onBackgroundChanged: widget.onBackgroundChanged,
+                              ),
+                            ],
+                          );
+                        } else if (_showPersonalizationPanel) {
+                          return Column(
+                            key: const ValueKey('PersonalizationPanel'),
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              TextButton.icon(
+                                onPressed: () {
+                                  setState(() {
+                                    _showPersonalizationPanel = false;
+                                  });
+                                },
+                                icon: const Icon(
+                                  Icons.arrow_back,
+                                  color: Color(0xFF2B7FFF),
+                                ),
+                                label: const Text(
+                                  'Volver al menú',
+                                  style: TextStyle(
+                                    color: Color(0xFF2B7FFF),
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                              const Divider(),
+                              SettingPersonalization(
+                                sendFn: (String comando) {
+                                  widget.service.send(comando);
+                                },
+                                onOpenBackgroundDesign: () {
+                                  setState(() {
+                                    _showBackgroundPanel = true;
+                                  });
+                                },
+                              ),
+                            ],
+                          );
                         } else if (_showLightsFrontPanel) {
                           return Column(
                             key: const ValueKey('LightsFrontPanel'),
@@ -314,6 +390,11 @@ class _SettingsMenuState extends State<SettingsMenu> {
                                 onOpenSpeed: () {
                                   setState(() {
                                     _showSpeedPanel = true;
+                                  });
+                                },
+                                onOpenPersonalization: () {
+                                  setState(() {
+                                    _showPersonalizationPanel = true;
                                   });
                                 },
                                 onOpenGuide: () {

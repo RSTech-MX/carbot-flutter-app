@@ -41,6 +41,24 @@ class _ControlScreenState extends State<ControlScreen> {
   bool _isRearLighOn = false;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
+  // NUEVA VARIABLE PARA EL FONDO DINÁMICO
+  BoxDecoration _currentBackground = const BoxDecoration(
+    gradient: LinearGradient(
+      colors: [
+        Color(0xFF102840),
+        Color.fromRGBO(89, 22, 139, 0.2),
+        Color(0xFF102840),
+      ],
+    ),
+  );
+
+  // Método para actualizar el fondo desde el menú
+  void cambiarFondoApp(BoxDecoration nuevoFondo) {
+    setState(() {
+      _currentBackground = nuevoFondo;
+    });
+  }
+
   // --- NUEVAS VARIABLES PARA LA ANIMACIÓN ---
   bool _showStatusCard = false;
   bool _lastConnectionState = false;
@@ -100,21 +118,16 @@ class _ControlScreenState extends State<ControlScreen> {
                   newSpeed; // <--- Esto actualiza el SpeedCard al instante
             });
           },
+          onBackgroundChanged: (nuevoFondo) {
+            cambiarFondoApp(nuevoFondo);
+          },
         ),
       ),
       body: Container(
         width: double.infinity,
         height: double.infinity,
         //decoration: AppColors2.mainBackground,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color(0xFF102840),
-              Color.fromRGBO(89, 22, 139, 0.2),
-              Color(0xFF102840),
-            ],
-          ),
-        ),
+        decoration: _currentBackground,
         child: Stack(
           children: [
             /// Aquí es donde agregamos el TopControlsBar

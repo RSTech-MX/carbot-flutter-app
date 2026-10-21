@@ -9,6 +9,7 @@ class SettingButtonsGroup extends StatelessWidget {
   final VoidCallback onOpenSpeed;
   final VoidCallback onOpenLightsFront;
   final VoidCallback onOpenLightsRear;
+  final VoidCallback onOpenPersonalization;
   final VoidCallback onOpenGuide;
 
   const SettingButtonsGroup({
@@ -18,6 +19,7 @@ class SettingButtonsGroup extends StatelessWidget {
     required this.onOpenSpeed,
     required this.onOpenLightsFront,
     required this.onOpenLightsRear,
+    required this.onOpenPersonalization,
     required this.onOpenGuide,
   });
 
@@ -52,6 +54,15 @@ class SettingButtonsGroup extends StatelessWidget {
           bg: const Color(0xFFFFF1F2),
           border: const Color(0xFFFFC9C9),
           onTap: onOpenLightsRear,
+        ),
+        SettingButton(
+          nombre: 'Diseño de aplicacion',
+          icono: Icons.palette,
+          from: const Color.fromARGB(255, 144, 100, 247),
+          to: const Color(0xFFFF2056),
+          bg: const Color(0xFFFFF1F2),
+          border: const Color(0xFFFFC9C9),
+          onTap: onOpenPersonalization,
         ),
         SettingButton(
           nombre: 'Guía de Controles',
